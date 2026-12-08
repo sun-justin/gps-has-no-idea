@@ -10,15 +10,20 @@ by [sun-justin](https://github.com/sun-justin).
 
 Referral code: `1z18vzyj`
 
-## What it does
+## The joke
 
-`main.py` writes exactly one joke line — a single line of dialogue in the
-voice of a GPS unit speaking to a driver who is completely lost — to
-`/output/entry.txt`.
+One line of dialogue in the voice of a GPS unit speaking to a driver who is
+completely lost. The unit never drops its calm instruction voice — it has
+simply run out of map, so it navigates by the only landmark it has left: a
+cow, which is moving.
 
-> You have arrived at your destination. I have no idea where this is, but congratulations, we made it.
+> In 200 metres, turn left at the cow. It is the only landmark I have left, and it is moving.
 
-## Run
+## How it works
+
+`main.py` validates the line against the bounty gate (UTF-8 text, 1–200
+characters, a single line, not only white space), writes it to
+`/output/entry.txt`, then reads the file back to verify the write is exact.
 
 ```sh
 python3 main.py
